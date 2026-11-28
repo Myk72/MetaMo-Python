@@ -20,6 +20,10 @@ from applications.gridworld.runtime import (
 )
 from applications.gridworld.state import create_initial_motivational_state
 from applications.gridworld.predictive_self_model import GridWorldPredictiveSelfModel
+from applications.gridworld.self_model_adapter import (
+    GridWorldForecastContext,
+    GridWorldSelfModelAdapter,
+)
 from applications.gridworld.transition_record import (
     GridWorldTransitionRecord,
     MotivationalSnapshot,
@@ -27,6 +31,7 @@ from applications.gridworld.transition_record import (
     PendingGridWorldTransition,
 )
 from core.state import Action, MotivationalState
+from self_model import PredictiveSelfModel
 
 
 class MetaMoAgent:
@@ -116,6 +121,12 @@ class MetaMoAgent:
             self.runtime.appraisal_profile
         )
         self.mot = create_initial_motivational_state()
+        self.self_model = PredictiveSelfModel(
+            GridWorldSelfModelAdapter(self.predictive_self_model),
+            schema=self.mot.schema,
+            model_key="gridworld/stimulus-online-v1",
+            target="next_appraisal",
+        )
         self._pending_state: Optional[MotivationalState] = None
         self._pending_action: Optional[Action] = None
         self._pending_transition: Optional[PendingGridWorldTransition] = None
@@ -130,6 +141,7 @@ class MetaMoAgent:
 
     def reset_episode(self):
         """Reset motivational state and episode-local diagnostic logs."""
+        self.self_model.cancel_pending()
         self.mot = create_initial_motivational_state()
         self._pending_state = None
         self._pending_action = None
@@ -445,13 +457,12 @@ class MetaMoAgent:
                 mineral_collected=float(action.metadata["mineral_collected"]),
                 safe_mobility_after=float(action.metadata["safe_mobility_after"]),
             )
-            forecast = self.predictive_self_model.forecast(
+            shared_forecast = self.self_model.forecast(
                 transition_id=self._next_transition_id,
                 action_id=action.id,
-                staged_state=next_state,
-                current_stimulus=stimulus,
-                move_inputs=move_inputs,
+                context=GridWorldForecastContext(next_state, stimulus, move_inputs),
             )
+            forecast = shared_forecast.prediction.payload
             self._pending_transition = PendingGridWorldTransition(
                 transition_id=self._next_transition_id,
                 episode_id=self._episode_id,
@@ -591,7 +602,9 @@ class MetaMoAgent:
             self._pending_transition = None
             if record is not None:
                 self.transition_records.append(record)
-                self.predictive_self_model.observe(record)
+                self.self_model.observe(
+                    record.transition_id, record.observed_next_appraisal, feedback=record
+                )
 
     def update(
         self,

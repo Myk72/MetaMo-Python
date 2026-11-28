@@ -21,8 +21,13 @@ from applications.research_assistant.calibration import calibrate_perception
 from applications.research_assistant.llm.client import get_perception_from_text
 from applications.research_assistant.llm.conversation import MetaMoChatAssistant
 from applications.research_assistant.planning import build_candidates
+from applications.research_assistant.self_model_adapter import (
+    AssistantForecastContext,
+    ResearchAssistantSelfModelAdapter,
+)
 from magus.decision import MagusDecision
 from openpsi.appraisal import OpenPsiAppraisal
+from self_model import ForecastError, PredictiveSelfModel
 
 
 def _perception_snapshot(perception) -> dict[str, Any]:
@@ -64,6 +69,7 @@ class AssistantResponse:
     calibration_adjustments: tuple[str, ...] = ()
     raw_perception: dict[str, Any] = field(default_factory=dict)
     calibrated_perception: dict[str, Any] = field(default_factory=dict)
+    prediction_error: ForecastError | None = None
 
 
 def format_response(response: AssistantResponse) -> str:
@@ -86,7 +92,7 @@ def format_response(response: AssistantResponse) -> str:
 class MetaMoEngine:
     """Orchestrates the Research Assistant MetaMo pipeline for one user input."""
 
-    def __init__(self):
+    def __init__(self, *, predictive_self_model_enabled: bool = True):
         decision = MagusDecision(profile=RESEARCH_ASSISTANT_DECISION_PROFILE)
         appraisal = OpenPsiAppraisal(profile=RESEARCH_ASSISTANT_APPRAISAL_PROFILE)
         self.bimonad = MetaMoPseudoBimonad(appraisal, decision)
@@ -98,6 +104,15 @@ class MetaMoEngine:
         )
         self.state_curiosity = self._make_state(override={"transcendence": 0.9})
         self.state_ethics = self._make_state(override={"individuation": 0.9})
+        self.self_model = PredictiveSelfModel(
+            ResearchAssistantSelfModelAdapter(),
+            schema=RESEARCH_ASSISTANT_SCHEMA,
+            model_key="research-assistant/appraisal-residual-v1",
+            target="next_merged_appraisal",
+        )
+        self.predictive_self_model_enabled = predictive_self_model_enabled
+        self._pending_self_model_id: int | None = None
+        self._next_self_model_id = 0
 
     @staticmethod
     def _make_state(override: dict[str | int, float] | None = None) -> MotivationalState:
@@ -108,6 +123,15 @@ class MetaMoEngine:
         raw_perception = get_perception_from_text(user_input)
         calibration = calibrate_perception(raw_perception)
         perception = calibration.perception
+        prediction_error = None
+        if self._pending_self_model_id is not None:
+            if self.predictive_self_model_enabled:
+                previous = self.self_model.pending(self._pending_self_model_id)
+                observed = self.self_model.adapter.observation(previous, perception)
+                prediction_error = self.self_model.observe(previous.transition_id, observed)
+            else:
+                self.self_model.cancel_pending()
+            self._pending_self_model_id = None
         merged_current = self.bimonad.parallel_merge(self.state_curiosity, self.state_ethics)
         current_mood = {
             "arousal": merged_current.modulator("arousal"),
@@ -158,6 +182,18 @@ class MetaMoEngine:
         self.state_curiosity = next_curiosity
         self.state_ethics = next_ethics
 
+        if self.predictive_self_model_enabled:
+            # Forecast only after a successful commit, before the next user input.
+            # merged_target is the response target, not the actual committed state.
+            committed = self.bimonad.parallel_merge(next_curiosity, next_ethics)
+            self.self_model.forecast(
+                transition_id=self._next_self_model_id,
+                action_id=final_action.id,
+                context=AssistantForecastContext(committed, perception),
+            )
+            self._pending_self_model_id = self._next_self_model_id
+            self._next_self_model_id += 1
+
         return AssistantResponse(
             text=response_text,
             action_id=final_action.id,
@@ -178,7 +214,14 @@ class MetaMoEngine:
             calibration_adjustments=calibration.adjustments,
             raw_perception=_perception_snapshot(raw_perception),
             calibrated_perception=_perception_snapshot(perception),
+            prediction_error=prediction_error,
         )
+
+    def finish_self_model_session(self) -> None:
+        """Mark an unanswered last forecast as missing, without training on it."""
+        if self._pending_self_model_id is not None:
+            self.self_model.observe(self._pending_self_model_id, None)
+            self._pending_self_model_id = None
 
     def process_with_context(self, user_input: str, context: str) -> AssistantResponse:
         """Prepend *context* to *user_input* before processing."""

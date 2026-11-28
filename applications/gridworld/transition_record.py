@@ -8,24 +8,7 @@ from dataclasses import dataclass
 from math import isfinite
 
 from applications.gridworld.stimulus import GridWorldStimulus
-from core.state import MotivationalState
-
-# A snapshot of the motivational state at a given moment in time.
-@dataclass(frozen=True)
-class MotivationalSnapshot:
-    goal_names: tuple[str, ...]
-    goals: tuple[float, ...]
-    modulator_names: tuple[str, ...]
-    modulators: tuple[float, ...]
-
-    @classmethod
-    def from_state(cls, state: MotivationalState) -> "MotivationalSnapshot":
-        return cls(
-            goal_names=state.schema.goal_names,
-            goals=tuple(float(value) for value in state.G),
-            modulator_names=state.schema.modulator_names,
-            modulators=tuple(float(value) for value in state.M),
-        )
+from self_model.snapshot import MotivationalSnapshot  # Backward-compatible re-export.
 
 
 @dataclass(frozen=True)

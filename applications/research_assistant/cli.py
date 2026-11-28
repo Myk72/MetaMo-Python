@@ -47,7 +47,10 @@ def interactive_loop():
         paper_context = PaperIngestionService().build_context(latest)
         print(f"  Loaded {len(paper_context)} chars of context.")
 
-    _chat_loop(engine, paper_context)
+    try:
+        _chat_loop(engine, paper_context)
+    finally:
+        engine.finish_self_model_session()
 
 
 def load_and_chat():
@@ -69,7 +72,10 @@ def load_and_chat():
     print(f"Paper '{paper.title}' ingested. You can now ask questions.")
     print("=" * 60)
 
-    _chat_loop(engine, paper_context)
+    try:
+        _chat_loop(engine, paper_context)
+    finally:
+        engine.finish_self_model_session()
 
 
 def main():
