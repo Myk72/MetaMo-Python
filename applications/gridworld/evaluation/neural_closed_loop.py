@@ -192,6 +192,8 @@ def run_closed_loop(source, curve, ranking, output_dir, settings=ClosedLoopSetti
         template=MetaMoAgent(seed=original.agent_seed+index)
         base=original.seed_start+index*original.seed_stride
         _pretrain(template,range(base,base+original.pretrain_episodes),original)
+        
+        template.runtime.bimonad.diagnostics_history.clear()
         template.epsilon=0
         template.predictive_self_model.learning_enabled=False
         rows=[]

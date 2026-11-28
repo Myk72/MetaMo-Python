@@ -1,0 +1,96 @@
+﻿{
+  "training_episodes": 20,
+  "held_out_episodes": 8,
+  "training_steps": 800,
+  "held_out_steps": 320,
+  "scored_steps": 312,
+  "training_samples_by_action": {
+    "UP": 153,
+    "DOWN": 231,
+    "LEFT": 159,
+    "RIGHT": 237
+  },
+  "training_collection_samples": 11,
+  "held_out_collection_steps": 12,
+  "learned_collection_forecast_steps": 12,
+  "collection_proximity_interval": [
+    0.2777777777777778,
+    0.7777777777777778
+  ],
+  "collection_interval_coverage": 0.75,
+  "learned_collection_proximity_mae": 0.17592592592592593,
+  "nominal_collection_proximity_mae": 0.31481481481481477,
+  "learned_collection_appraisal_mae": 0.006818323014579029,
+  "nominal_collection_appraisal_mae": 0.013481501758463464,
+  "learned_stimulus_mae": 0.0017999169040835848,
+  "nominal_stimulus_mae": 0.0034588675213675347,
+  "contextual_stimulus_mae": 0.05607751675741412,
+  "action_only_stimulus_mae": 0.05417031619677223,
+  "persistence_stimulus_mae": 0.05391945631528965,
+  "learned_appraisal_mae": 0.0002622431928684245,
+  "nominal_appraisal_mae": 0.0005185192984024413,
+  "contextual_appraisal_mae": 0.01111110997782823,
+  "action_only_appraisal_mae": 0.010892266512209722,
+  "persistence_appraisal_mae": 0.010747741633739235,
+  "contextual_forecast_steps": 309,
+  "stimulus_feature_mae": {
+    "goal_proximity": {
+      "move_informed": 0.006766381766381785,
+      "move_nominal": 0.012108262108262118,
+      "contextual": 0.06681284489734048,
+      "action_only": 0.06680894536280996,
+      "persistence": 0.0655270655270657
+    },
+    "hazard_pressure": {
+      "move_informed": 0.0,
+      "move_nominal": 0.0,
+      "contextual": 0.0907610550877471,
+      "action_only": 0.08405826937327691,
+      "persistence": 0.07756410256410258
+    },
+    "energy_deficit": {
+      "move_informed": 0.0,
+      "move_nominal": 0.0,
+      "contextual": 0.0,
+      "action_only": 0.0,
+      "persistence": 0.0
+    },
+    "time_pressure": {
+      "move_informed": 1.3166106381772689e-17,
+      "move_nominal": 1.3166106381772689e-17,
+      "contextual": 0.0022304260488432265,
+      "action_only": 0.0018261282804766198,
+      "persistence": 0.019999999999999858
+    },
+    "safe_progress": {
+      "move_informed": 0.00403311965811969,
+      "move_nominal": 0.008644943019943029,
+      "contextual": 0.09607101158840009,
+      "action_only": 0.09565603126968271,
+      "persistence": 0.09712428774928834
+    },
+    "safe_mobility": {
+      "move_informed": 0.0,
+      "move_nominal": 0.0,
+      "contextual": 0.08058976292215406,
+      "action_only": 0.07667252289438717,
+      "persistence": 0.06330128205128205
+    }
+  },
+  "committed_goal_mae": 0.0,
+  "committed_modulator_mae": 0.0,
+  "action_mismatches": 0,
+  "reward_mismatches": 0,
+  "state_mismatches": 0,
+  "safety_status_mismatches": 0,
+  "unsafe_steps": 0,
+  "q_tables_match": true,
+  "model_updates_during_held_out": 0,
+  "collection_updates_during_held_out": 0,
+  "contextual_updates_during_held_out": 0,
+  "action_only_updates_during_held_out": 0,
+  "prediction_improved": true,
+  "learning_adds_value": true,
+  "behavior_unchanged": true,
+  "safety_passed": true
+}

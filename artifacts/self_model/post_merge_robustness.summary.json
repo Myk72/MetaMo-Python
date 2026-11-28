@@ -1,0 +1,11 @@
+{
+  "status": "blocked_by_replay_check",
+  "merge_commit": "39b6e16",
+  "reason": "policy/feature replay differs from original experiment",
+  "split": 1,
+  "mismatched_feature_values": 912,
+  "feature_values_checked": 1584,
+  "maximum_absolute_difference": 0.05672846,
+  "prediction_metrics": null,
+  "interpretation": "The old robustness protocol requires exact replay. No checks were bypassed and no accuracy result was produced."
+}

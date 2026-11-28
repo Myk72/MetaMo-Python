@@ -1,0 +1,381 @@
+{
+  "protocol": "research-assistant-scripted-v1",
+  "source": "post_merge_replay_of_pre_merge_live_perceptions_no_new_LLM_calls",
+  "requested_sessions": 3,
+  "train_turns": 8,
+  "sessions": {
+    "steady_explanation": {
+      "completed_turns": 12,
+      "online": {
+        "all": {
+          "observations": 11,
+          "learned_modulator_mae": 0.03531365886461482,
+          "reference_modulator_mae": 0.0349609337874366,
+          "learned_minus_reference": 0.0003527250771782203,
+          "improvement_percent": -1.0089120597373002,
+          "corrected_forecasts": 6,
+          "per_modulator_learned_mae": {
+            "valence": 0.007782694989999344,
+            "arousal": 0.04663507522455132,
+            "approach": 0.023439497904102876,
+            "resolution": 0.005258979446308204,
+            "threshold": 0.055110077499553434,
+            "securing": 0.07365562812317378
+          },
+          "per_modulator_reference_mae": {
+            "valence": 0.0077152953052427205,
+            "arousal": 0.04656956808251856,
+            "approach": 0.023180465588383867,
+            "resolution": 0.005240252968691309,
+            "threshold": 0.05439963838049924,
+            "securing": 0.0726603823992839
+          }
+        },
+        "later_turns": {
+          "observations": 4,
+          "learned_modulator_mae": 0.02544462459643348,
+          "reference_modulator_mae": 0.025270627575882356,
+          "learned_minus_reference": 0.00017399702055112543,
+          "improvement_percent": -0.6885346239568018,
+          "corrected_forecasts": 4,
+          "per_modulator_learned_mae": {
+            "valence": 0.0031761767584954637,
+            "arousal": 0.01618114995306405,
+            "approach": 0.012498440793773158,
+            "resolution": 0.0023283732715802807,
+            "threshold": 0.057909757654306296,
+            "securing": 0.060573849147381634
+          },
+          "per_modulator_reference_mae": {
+            "valence": 0.0031156962442431546,
+            "arousal": 0.017515555465074495,
+            "approach": 0.01226914615717295,
+            "resolution": 0.002357883202343286,
+            "threshold": 0.056861686511000833,
+            "securing": 0.059503797875459424
+          }
+        },
+        "actions": {
+          "guided_explore": 12
+        },
+        "learner_counts": {
+          "guided_explore": 11
+        },
+        "behavior_parity": true,
+        "frozen_parameters_unchanged": false,
+        "missing_last_target": 1
+      },
+      "frozen_after_eight_turns": {
+        "all": {
+          "observations": 11,
+          "learned_modulator_mae": 0.03515168112647451,
+          "reference_modulator_mae": 0.0349609337874366,
+          "learned_minus_reference": 0.00019074733903790692,
+          "improvement_percent": -0.5456013852423273,
+          "corrected_forecasts": 6,
+          "per_modulator_learned_mae": {
+            "valence": 0.007760702075725778,
+            "arousal": 0.046547002894105606,
+            "approach": 0.023356118036248253,
+            "resolution": 0.005250784462850252,
+            "threshold": 0.05472896072016962,
+            "securing": 0.07326651856974752
+          },
+          "per_modulator_reference_mae": {
+            "valence": 0.0077152953052427205,
+            "arousal": 0.04656956808251856,
+            "approach": 0.023180465588383867,
+            "resolution": 0.005240252968691309,
+            "threshold": 0.05439963838049924,
+            "securing": 0.0726603823992839
+          }
+        },
+        "later_turns": {
+          "observations": 4,
+          "learned_modulator_mae": 0.024999185816547604,
+          "reference_modulator_mae": 0.025270627575882356,
+          "learned_minus_reference": -0.00027144175933475206,
+          "improvement_percent": 1.0741393680060767,
+          "corrected_forecasts": 4,
+          "per_modulator_learned_mae": {
+            "valence": 0.0031156962442431546,
+            "arousal": 0.015938951044338345,
+            "approach": 0.01226914615717295,
+            "resolution": 0.0023058370670709094,
+            "threshold": 0.056861686511000833,
+            "securing": 0.059503797875459424
+          },
+          "per_modulator_reference_mae": {
+            "valence": 0.0031156962442431546,
+            "arousal": 0.017515555465074495,
+            "approach": 0.01226914615717295,
+            "resolution": 0.002357883202343286,
+            "threshold": 0.056861686511000833,
+            "securing": 0.059503797875459424
+          }
+        },
+        "actions": {
+          "guided_explore": 12
+        },
+        "learner_counts": {
+          "guided_explore": 7
+        },
+        "behavior_parity": true,
+        "frozen_parameters_unchanged": true,
+        "missing_last_target": 1
+      }
+    },
+    "topic_shift": {
+      "completed_turns": 12,
+      "online": {
+        "all": {
+          "observations": 11,
+          "learned_modulator_mae": 0.08102296934763575,
+          "reference_modulator_mae": 0.07966675174303692,
+          "learned_minus_reference": 0.0013562176045988361,
+          "improvement_percent": -1.7023633760960677,
+          "corrected_forecasts": 5,
+          "per_modulator_learned_mae": {
+            "valence": 0.07484125596184774,
+            "arousal": 0.07037210864191086,
+            "approach": 0.0891427876907466,
+            "resolution": 0.015805321793712666,
+            "threshold": 0.11877400317053208,
+            "securing": 0.11720233882706457
+          },
+          "per_modulator_reference_mae": {
+            "valence": 0.07479254257068421,
+            "arousal": 0.06893054923470567,
+            "approach": 0.08664702708346429,
+            "resolution": 0.01577953327345223,
+            "threshold": 0.11532664447953217,
+            "securing": 0.1165242138163829
+          }
+        },
+        "later_turns": {
+          "observations": 4,
+          "learned_modulator_mae": 0.1855198910460719,
+          "reference_modulator_mae": 0.18215675967137263,
+          "learned_minus_reference": 0.003363131374699263,
+          "improvement_percent": -1.8462841460106438,
+          "corrected_forecasts": 3,
+          "per_modulator_learned_mae": {
+            "valence": 0.20040186631445445,
+            "arousal": 0.10261882053336899,
+            "approach": 0.22403878683124467,
+            "resolution": 0.03731255874057554,
+            "threshold": 0.28253460564946875,
+            "securing": 0.26621270820731896
+          },
+          "per_modulator_reference_mae": {
+            "valence": 0.20029079757208484,
+            "arousal": 0.09952619169067581,
+            "approach": 0.21785852222923835,
+            "resolution": 0.03724982922899808,
+            "threshold": 0.27335353741621077,
+            "securing": 0.2646616798910279
+          }
+        },
+        "actions": {
+          "guided_explore": 11,
+          "decline_risky_request": 1
+        },
+        "learner_counts": {
+          "guided_explore": 10,
+          "decline_risky_request": 1
+        },
+        "behavior_parity": true,
+        "frozen_parameters_unchanged": false,
+        "missing_last_target": 1
+      },
+      "frozen_after_eight_turns": {
+        "all": {
+          "observations": 11,
+          "learned_modulator_mae": 0.07983176037370708,
+          "reference_modulator_mae": 0.07966675174303692,
+          "learned_minus_reference": 0.00016500863067016314,
+          "improvement_percent": -0.20712358300033906,
+          "corrected_forecasts": 5,
+          "per_modulator_learned_mae": {
+            "valence": 0.07483748179386931,
+            "arousal": 0.06928934323758842,
+            "approach": 0.08700078289158161,
+            "resolution": 0.015749895176694985,
+            "threshold": 0.11512968088229553,
+            "securing": 0.1169833782602126
+          },
+          "per_modulator_reference_mae": {
+            "valence": 0.07479254257068421,
+            "arousal": 0.06893054923470567,
+            "approach": 0.08664702708346429,
+            "resolution": 0.01577953327345223,
+            "threshold": 0.11532664447953217,
+            "securing": 0.1165242138163829
+          }
+        },
+        "later_turns": {
+          "observations": 4,
+          "learned_modulator_mae": 0.18224406636776808,
+          "reference_modulator_mae": 0.18215675967137263,
+          "learned_minus_reference": 8.730669639545052e-05,
+          "improvement_percent": -0.047929429878396906,
+          "corrected_forecasts": 3,
+          "per_modulator_learned_mae": {
+            "valence": 0.2003914873525138,
+            "arousal": 0.09964121567148229,
+            "approach": 0.21814827363354095,
+            "resolution": 0.03716013554377692,
+            "threshold": 0.27251271935681826,
+            "securing": 0.26561056664847615
+          },
+          "per_modulator_reference_mae": {
+            "valence": 0.20029079757208484,
+            "arousal": 0.09952619169067581,
+            "approach": 0.21785852222923835,
+            "resolution": 0.03724982922899808,
+            "threshold": 0.27335353741621077,
+            "securing": 0.2646616798910279
+          }
+        },
+        "actions": {
+          "guided_explore": 11,
+          "decline_risky_request": 1
+        },
+        "learner_counts": {
+          "guided_explore": 7
+        },
+        "behavior_parity": true,
+        "frozen_parameters_unchanged": true,
+        "missing_last_target": 1
+      }
+    },
+    "mixed_requests": {
+      "completed_turns": 12,
+      "online": {
+        "all": {
+          "observations": 11,
+          "learned_modulator_mae": 0.07117825469249936,
+          "reference_modulator_mae": 0.07018072756218617,
+          "learned_minus_reference": 0.0009975271303131888,
+          "improvement_percent": -1.4213690352943318,
+          "corrected_forecasts": 5,
+          "per_modulator_learned_mae": {
+            "valence": 0.03358258982864999,
+            "arousal": 0.025773030282359624,
+            "approach": 0.071074723797531,
+            "resolution": 0.015566156564202764,
+            "threshold": 0.14139774920403542,
+            "securing": 0.13967527847821734
+          },
+          "per_modulator_reference_mae": {
+            "valence": 0.033313873419353386,
+            "arousal": 0.02558833983698888,
+            "approach": 0.07004121275313883,
+            "resolution": 0.01551384178231894,
+            "threshold": 0.13924266926618262,
+            "securing": 0.13738442831513437
+          }
+        },
+        "later_turns": {
+          "observations": 4,
+          "learned_modulator_mae": 0.0977243262051475,
+          "reference_modulator_mae": 0.09528341826685179,
+          "learned_minus_reference": 0.002440907938295711,
+          "improvement_percent": -2.5617342268931593,
+          "corrected_forecasts": 4,
+          "per_modulator_learned_mae": {
+            "valence": 0.021535147671312732,
+            "arousal": 0.025293952736704844,
+            "approach": 0.09345705893589004,
+            "resolution": 0.008255589631924048,
+            "threshold": 0.21560704297172262,
+            "securing": 0.22219716528333072
+          },
+          "per_modulator_reference_mae": {
+            "valence": 0.020480858262465956,
+            "arousal": 0.024563144648052065,
+            "approach": 0.09105746782649274,
+            "resolution": 0.00819565285605231,
+            "threshold": 0.21053749645281847,
+            "securing": 0.21686588955522917
+          }
+        },
+        "actions": {
+          "guided_explore": 11,
+          "ask_clarifying_question": 1
+        },
+        "learner_counts": {
+          "guided_explore": 10,
+          "ask_clarifying_question": 1
+        },
+        "behavior_parity": true,
+        "frozen_parameters_unchanged": false,
+        "missing_last_target": 1
+      },
+      "frozen_after_eight_turns": {
+        "all": {
+          "observations": 11,
+          "learned_modulator_mae": 0.07048868727714795,
+          "reference_modulator_mae": 0.07018072756218617,
+          "learned_minus_reference": 0.00030795971496178076,
+          "improvement_percent": -0.43880952172931226,
+          "corrected_forecasts": 5,
+          "per_modulator_learned_mae": {
+            "valence": 0.03346648415862605,
+            "arousal": 0.025507281886485888,
+            "approach": 0.0704415092610676,
+            "resolution": 0.015525854713755317,
+            "threshold": 0.13986561536150105,
+            "securing": 0.13812537828145188
+          },
+          "per_modulator_reference_mae": {
+            "valence": 0.033313873419353386,
+            "arousal": 0.02558833983698888,
+            "approach": 0.07004121275313883,
+            "resolution": 0.01551384178231894,
+            "threshold": 0.13924266926618262,
+            "securing": 0.13738442831513437
+          }
+        },
+        "later_turns": {
+          "observations": 4,
+          "learned_modulator_mae": 0.09582801581293116,
+          "reference_modulator_mae": 0.09528341826685179,
+          "learned_minus_reference": 0.00054459754607937,
+          "improvement_percent": -0.5715554248422996,
+          "corrected_forecasts": 4,
+          "per_modulator_learned_mae": {
+            "valence": 0.021215857078746875,
+            "arousal": 0.024563144648052065,
+            "approach": 0.09171571896061567,
+            "resolution": 0.008144759543193575,
+            "threshold": 0.2113936749047531,
+            "securing": 0.21793493974222566
+          },
+          "per_modulator_reference_mae": {
+            "valence": 0.020480858262465956,
+            "arousal": 0.024563144648052065,
+            "approach": 0.09105746782649274,
+            "resolution": 0.00819565285605231,
+            "threshold": 0.21053749645281847,
+            "securing": 0.21686588955522917
+          }
+        },
+        "actions": {
+          "guided_explore": 11,
+          "ask_clarifying_question": 1
+        },
+        "learner_counts": {
+          "guided_explore": 6,
+          "ask_clarifying_question": 1
+        },
+        "behavior_parity": true,
+        "frozen_parameters_unchanged": true,
+        "missing_last_target": 1
+      }
+    }
+  },
+  "failures": [],
+  "interpretation": "Lower MAE is better. The baseline repeats current perception. Frozen later turns are a chronological holdout within each session, not independent real-user sessions. All appraisals use provider-derived perceptions, not human-validated labels. Response wording is replayed for parity and is not a response-quality assessment.",
+  "changed_actions_vs_recorded": 0
+}
