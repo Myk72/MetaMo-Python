@@ -1,7 +1,7 @@
 from typing import List, Tuple
 import numpy as np
 # Assuming these are available in your python path
-from core.state import MotivationalState, Stimulus, Action
+from core.state import MotivationalState, Stimulus, Action , validate_goal_update
 from core.config import (
     G_ETHIC,
     LAX_DISTRIBUTIVE_DELTA,
@@ -47,6 +47,7 @@ class MetaMoPseudoBimonad:
         
         # 2. Decide (\mathbb{D}) - Score candidates and update goals[cite: 315].
         chosen_action, proposed_delta_g = self.decision.decide(appraised_state, candidates)
+        proposed_delta_g = validate_goal_update(proposed_delta_g)
 
         damped_delta_g = apply_homeostatic_damping(appraised_state, proposed_delta_g)
         next_state = MotivationalState(
@@ -61,6 +62,7 @@ class MetaMoPseudoBimonad:
         """
         Apply a proposed goal update inside the same stabilization path used by the main transition.
         """
+        proposed_delta_g = validate_goal_update(proposed_delta_g)
         damped_delta_g = apply_homeostatic_damping(decision_state, proposed_delta_g)
         next_state = MotivationalState(
             G=np.clip(decision_state.G + damped_delta_g, 0.0, 1.0),
@@ -70,7 +72,8 @@ class MetaMoPseudoBimonad:
 
     def _decision_context(self, state: MotivationalState, stimulus: Stimulus) -> MotivationalState:
         """
-        Build the post-appraisal state that the decision monad should score.
+        Build the post-appraisal state that
+          the decision monad should score.
         """
         appraised_state = self.appraisal.appraise(state, stimulus)
         return raise_boundary_caution(appraised_state)
